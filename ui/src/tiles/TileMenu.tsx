@@ -54,7 +54,7 @@ export const TileMenu = ({
     <DropdownMenu.Root open={open} onOpenChange={(isOpen) => setOpen(isOpen)}>
       <DropdownMenu.Trigger
         className={classNames(
-          'default-ring flex h-8 w-8 items-center justify-center rounded-full transition-opacity duration-75',
+          'default-ring flex h-6 w-6 items-center justify-center rounded-full transition-opacity duration-75',
           open && 'opacity-100',
           className
         )}
@@ -63,7 +63,7 @@ export const TileMenu = ({
       >
         <MenuIcon
           className={classNames(
-            'h-4 w-4 mix-blend-hard-light',
+            'h-3 w-3 mix-blend-hard-light',
             lightText && 'text-gray-100'
           )}
         />

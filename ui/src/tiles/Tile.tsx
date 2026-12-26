@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { FunctionComponent } from 'react';
 import { useDrag } from 'react-dnd';
 import * as Tooltip from '@radix-ui/react-tooltip';
+import TileIcon from './TileIcon';
 import { TileMenu } from './TileMenu';
 import { getAppHref } from '@/logic/utils';
 import { useRecentsStore } from '../nav/search/Home';
@@ -64,22 +65,24 @@ export const Tile: FunctionComponent<TileProps> = ({
       target="_blank"
       rel="noreferrer"
       className={classNames(
-        'default-ring group absolute h-full w-full overflow-hidden rounded-3xl font-semibold focus-visible:ring-4',
+        'default-ring group block w-full rounded-2xl font-semibold focus-visible:ring-4',
         suspended && 'opacity-50 grayscale',
         isDragging && 'opacity-0',
         lightText && active ? 'text-gray-200' : 'text-gray-800',
         !active && 'cursor-default'
       )}
-      style={{ backgroundColor }}
       onClick={() => addRecentApp(desk)}
       onAuxClick={() => addRecentApp(desk)}
     >
-      <div>
+      <div
+        className="relative h-[75px] w-full overflow-hidden rounded-2xl"
+        style={{ backgroundColor }}
+      >
         {desk === 'groups' && !hasGroups && (
           <Tooltip.Root>
-            <Tooltip.Trigger className="absolute top-4 right-4 z-10 sm:top-6 sm:right-6">
-              <div className="absolute h-[42px] w-[42px] animate-pulse rounded-full bg-indigo opacity-10 sm:top-0 sm:right-0" />
-              <Bullet className="h-[42px] w-[42px] text-indigo" />
+            <Tooltip.Trigger className="absolute top-1 right-1 z-10">
+              <div className="absolute h-6 w-6 animate-pulse rounded-full bg-indigo opacity-10 sm:top-0 sm:right-0" />
+              <Bullet className="h-6 w-6 text-indigo" />
             </Tooltip.Trigger>
             <Tooltip.Portal>
               <Tooltip.Content
@@ -104,7 +107,7 @@ export const Tile: FunctionComponent<TileProps> = ({
         <TileStatusIndicator
           status={status}
           devShip={pike?.sync?.ship}
-          className="absolute top-4 left-4 z-10 sm:top-6 sm:left-6"
+          className="absolute top-1 left-1 z-10"
         />
         {desk === 'groups' && !hasGroups ? null : (
           <TileMenu
@@ -112,28 +115,18 @@ export const Tile: FunctionComponent<TileProps> = ({
             chad={chad}
             menuColor={active ? menuColor : suspendMenuColor}
             lightText={lightText}
-            className="absolute top-3 right-3 z-10 opacity-0 focus:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100 hover-none:opacity-100 sm:top-5 sm:right-5"
+            className="absolute top-1 right-1 z-10 opacity-0 focus:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100 hover-none:opacity-100"
           />
         )}
-        {title && (
-          <div
-            className="h4 absolute bottom-[8%] left-[5%] z-10 rounded-lg py-1 px-3 sm:bottom-7 sm:left-5"
-            style={{ backgroundColor }}
-          >
-            <h3 className="mix-blend-hard-light">{title}</h3>
-          </div>
-        )}
-        {image && status !== 'installing' && (
-          <img
-            className={classNames(
-              'absolute top-0 left-0 h-full w-full object-cover',
-              suspended && 'grayscale'
-            )}
-            src={image}
-            alt=""
-          />
-        )}
+        <TileIcon
+          desk={desk}
+          label={title || desk}
+          image={status === 'installing' ? undefined : image}
+        />
       </div>
+      <h3 className="mt-1.5 break-words text-center text-xs leading-4 text-gray-800">
+        {title || desk}
+      </h3>
     </a>
   );
 };

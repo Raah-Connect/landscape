@@ -15,6 +15,7 @@ interface AvatarProps {
   size: AvatarSizes;
   className?: string;
   adjustBG?: boolean;
+  sigilOnly?: boolean;
 }
 
 interface AvatarMeta {
@@ -73,6 +74,7 @@ export const Avatar = ({
   size,
   className,
   adjustBG = true,
+  sigilOnly = false,
 }: AvatarProps) => {
   const currentTheme = useCurrentTheme();
   const contact = useContact(shipName);
@@ -97,7 +99,7 @@ export const Avatar = ({
     });
   }, [shipName, size, adjustedColor, foregroundColor]);
 
-  if (avatar) {
+  if (avatar && !sigilOnly) {
     return (
       <img
         className={classNames('object-cover', classes)}

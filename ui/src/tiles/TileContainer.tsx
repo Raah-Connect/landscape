@@ -57,7 +57,7 @@ export const TileContainer: FunctionComponent<TileContainerProps> = ({
     <div
       ref={drop}
       className={classNames(
-        'aspect-w-1 aspect-h-1 relative rounded-3xl ring-4',
+        'self-start rounded-2xl ring-4',
         isOver && 'ring-blue-500',
         !isOver && 'ring-transparent'
       )}

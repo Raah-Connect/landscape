@@ -1,3 +1,6 @@
+import Dock from './Dock';
+import Wallpaper from './Wallpaper';
+import './desktop.css';
 import React, { FunctionComponent, useEffect } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Route, Routes, useNavigate, useParams } from 'react-router-dom';
@@ -10,8 +13,13 @@ import { TileGrid } from '../tiles/TileGrid';
 import { TileInfo } from '../tiles/TileInfo';
 
 export const Grid: FunctionComponent = () => {
+  const [appsOpen, setAppsOpen] = React.useState(false);
   const navigate = useNavigate();
   const { menu } = useParams<{ menu: MenuState }>();
+
+  useEffect(() => {
+    if (menu) setAppsOpen(menu === 'app' || menu === 'upgrading');
+  }, [menu]);
 
   useEffect(() => {
     // TOOD: rework
@@ -35,21 +43,28 @@ export const Grid: FunctionComponent = () => {
   }, [menu]);
 
   return (
-    <div className="flex h-screen w-full flex-col">
-      <header className="fixed bottom-0 left-0 z-30 flex w-full justify-center px-4 sm:sticky sm:bottom-auto sm:top-0">
+    <div className="landscape-desktop">
+      <Wallpaper />
+      <header className="desktop-header">
         <Nav />
       </header>
-
-      <main className="relative z-0 flex h-full w-full justify-center pt-4 pb-32 md:pt-16">
-        <TileGrid menu={menu} />
+      <Dock
+        open={appsOpen}
+        toggle={() => setAppsOpen(!appsOpen)}
+        upgrading={menu === 'upgrading'}
+      />
+      <main>
+        <section id="desktop-apps" aria-label="Apps" hidden={!appsOpen}>
+          {appsOpen && <TileGrid menu={menu} />}
+        </section>
         <ErrorBoundary
           FallbackComponent={ErrorAlert}
           onReset={() => navigate('/')}
         >
           <Routes>
-            <Route path="app/:desk" element={<TileInfo/>}/>
-            <Route path="app/:desk/suspend" element={<SuspendApp/>}/>
-            <Route path="app/:desk/remove" element={<RemoveApp/>}/>
+            <Route path="app/:desk" element={<TileInfo />} />
+            <Route path="app/:desk/suspend" element={<SuspendApp />} />
+            <Route path="app/:desk/remove" element={<RemoveApp />} />
           </Routes>
         </ErrorBoundary>
       </main>

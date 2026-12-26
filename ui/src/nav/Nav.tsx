@@ -18,6 +18,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import create from 'zustand';
+import { ShipName } from '../components/ShipName';
 import { Avatar } from '../components/Avatar';
 import { Dialog } from '../components/Dialog';
 import { ErrorAlert } from '../components/ErrorAlert';
@@ -97,8 +98,13 @@ export const SystemPrefsLink = ({
   }
 
   return (
-    <Link to="/system-preferences" className="relative flex-none">
-      <Avatar shipName={window.ship} size="nav" />
+    <Link
+      to="/system-preferences"
+      className="relative flex min-w-0 items-center space-x-2 rounded-lg pr-2 text-gray-800"
+    >
+      <Avatar shipName={window.ship} size="nav" sigilOnly />
+      <ShipName name={window.ship} showAlias className="max-w-[12rem] truncate" />
+      <span className="sr-only">Open system preferences</span>
       {systemBlocked && (
         <Bullet
           className="absolute -top-2 -right-2 ml-auto h-5 w-5 text-orange-500"
@@ -136,7 +142,7 @@ export const SearchLink = ({ navOpen, searchOpen }: SearchLinkProps) => {
     <Link
       to={searchOpen ? '/' : '/search'}
       className={classNames(
-        'circle-button h4 default-ring relative z-50 flex-none',
+        'desktop-search circle-button h4 default-ring relative z-50 flex-none',
         navOpen && !searchOpen && 'text-opacity-60',
         searchOpen ? 'bg-gray-50' : 'bg-gray-50 text-gray-400'
       )}
@@ -149,7 +155,10 @@ export const SearchLink = ({ navOpen, searchOpen }: SearchLinkProps) => {
           <span className="sr-only">Close</span>
         </>
       ) : (
-        <MagnifyingGlass16Icon className="h-5 w-5" />
+        <>
+          <MagnifyingGlass16Icon className="h-5 w-5" />
+          <span className="desktop-search-text">Search for apps and people</span>
+        </>
       )}
     </Link>
   );

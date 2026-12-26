@@ -3,7 +3,8 @@ import { Spinner } from '@/components/Spinner';
 import { Bullet } from '@/components/icons/Bullet';
 import { Chad, Pike, chadIsRunning } from '@/gear';
 import { useConnectivityCheck } from '@/state/vitals';
-import cn from 'classnames';
+import * as Tooltip from '@radix-ui/react-tooltip';
+import { PauseIcon } from '@radix-ui/react-icons';
 import React from 'react';
 
 interface TileStatusIndicatorProps {
@@ -69,26 +70,41 @@ export function TileStatusIndicator({
     return null;
   }
 
+  const label = {
+    error: 'Errored',
+    'awaiting-update': 'Awaiting Update',
+    installing: 'Installing',
+    inactive: 'Suspended',
+  }[status];
+
   return (
-    <div className={cn('flex items-center text-gray-500', className)}>
-      {status === 'error' || status === 'awaiting-update' ? (
-        <>
-          <Bullet className="h-4 w-4 text-orange-500" />{' '}
-          {status === 'error' ? 'Errored' : 'Awaiting Update'}
-        </>
-      ) : installing ? (
-        <>
-          <Spinner className="mr-2 h-6 w-6" />
-          <div className="flex flex-col">
-            <span>Installing</span>
-            {showInstallDetails && (
-              <ShipConnection ship={devShip || '~zod'} status={data?.status} />
-            )}
-          </div>
-        </>
-      ) : (
-        'Suspended'
-      )}
-    </div>
+    <Tooltip.Root>
+      <Tooltip.Trigger
+        className={className}
+        aria-label={label}
+        onClick={(event) => event.preventDefault()}
+      >
+        <span className="flex h-6 w-6 items-center justify-center text-gray-600">
+          {installing ? (
+            <Spinner className="h-4 w-4" />
+          ) : status === 'inactive' ? (
+            <PauseIcon />
+          ) : (
+            <Bullet className="h-6 w-6 text-orange-500" />
+          )}
+        </span>
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content
+          sideOffset={4}
+          className="z-40 rounded-lg bg-indigo px-3 py-2 text-xs text-white"
+        >
+          {label}
+          {showInstallDetails && (
+            <ShipConnection ship={devShip || '~zod'} status={data?.status} />
+          )}
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
   );
 }
